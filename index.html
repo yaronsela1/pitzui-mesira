@@ -14,6 +14,9 @@
 <meta property="og:description" content="מחשבון פיצוי לפי חוק המכר, הכנת כתב תביעה וליווי עד ההגשה בתביעות קטנות.">
 <meta property="og:url" content="https://pitzui-mesira.netlify.app/">
 <meta property="og:image" content="https://pitzui-mesira.netlify.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="זוג יושב בנחת על ספה מול אתר בנייה של בניין מגורים עם עגורן">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23292524'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%23b45309'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/rubik-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,6 +35,10 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Rubik', 'Arial', 's
 @font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/rubik-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:900;src:url(assets/fonts/rubik-hebrew-900-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:900;src:url(assets/fonts/rubik-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.hero{height:clamp(38rem,calc(100svh - 4rem),48rem)}
+@media (min-width:640px){.hero{height:clamp(37rem,calc(100svh - 11rem),50rem)}}
+/* White veil behind the headline that clears before the couple; soft fade into the page at the bottom */
+.hero-fade{background:linear-gradient(to bottom,rgba(255,255,255,.92) 0%,rgba(255,255,255,.8) 28%,rgba(255,255,255,.45) 46%,rgba(255,255,255,0) 60%,rgba(255,255,255,0) 86%,rgba(255,255,255,.7) 100%)}
 :root{--ease:cubic-bezier(.23,1,.32,1)}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -111,18 +118,20 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
 
 <main id="top">
 
-<!-- Hero -->
-<section class="relative overflow-hidden border-b border-stone-200/70">
-  <div class="mx-auto max-w-3xl px-5 pb-16 pt-14 text-center sm:px-8 sm:pb-20 sm:pt-20 lg:pb-24 lg:pt-28">
-    <div class="reveal">
-      <span class="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-sm text-stone-600">
-        <i data-lucide="scale" class="h-4 w-4 text-amber-700"></i>
-        פיצוי לפי סעיף 5א לחוק המכר (דירות)
-      </span>
-      <h1 class="mt-7 text-[2.5rem] font-medium leading-[1.08] text-balance sm:text-6xl lg:text-7xl">הקבלן איחר במסירה? תרגעו. אנחנו נשיג את הפיצוי שמגיע לכם.</h1>
-      <p class="mx-auto mt-6 max-w-xl text-lg text-stone-600 text-pretty">נחשב כמה מגיע לכם, ונלווה אתכם עד קבלת הכסף. בלי עורכי דין יקרים ותהליכים מסובכים.</p>
-
-      <form id="lead" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lead-form raised mx-auto mt-10 max-w-xl rounded-2xl border border-stone-200 bg-white p-4 text-start sm:p-5">
+<!-- Hero: photo background (assets/hero-*.webp), real text over the sky, form overlapping the bottom edge -->
+<section class="hero relative isolate overflow-hidden">
+  <picture>
+    <source media="(max-width: 639px)" srcset="assets/hero-m-600.webp 600w, assets/hero-m-800.webp 800w" sizes="100vw" type="image/webp">
+    <img src="assets/hero-1920.webp" srcset="assets/hero-800.webp 800w, assets/hero-1280.webp 1280w, assets/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1160" fetchpriority="high" decoding="async" alt="זוג יושב בנחת על ספה מול אתר בנייה של בניין מגורים עם עגורן" class="absolute inset-0 -z-20 h-full w-full object-cover object-bottom sm:object-[50%_70%]">
+  </picture>
+  <div class="hero-fade absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="mx-auto max-w-5xl px-5 pt-12 text-center sm:px-8 sm:pt-14 lg:pt-16">
+    <h1 class="text-[2.5rem] font-medium leading-[1.08] text-balance sm:text-5xl lg:text-6xl"><span class="sm:block">הקבלן איחר במסירה? תרגעו.</span> <span class="sm:block">אנחנו נשיג את הפיצוי שמגיע לכם.</span></h1>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-stone-800 text-pretty">נחשב כמה מגיע לכם, ונלווה אתכם עד קבלת הכסף. בלי עורכי דין יקרים ותהליכים מסובכים.</p>
+  </div>
+</section>
+<div class="relative z-10 mx-auto -mt-10 max-w-3xl px-5 pb-16 text-center sm:-mt-14 sm:px-8 sm:pb-20 lg:pb-24">
+      <form id="lead" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lead-form raised mx-auto max-w-xl rounded-2xl border border-stone-200 bg-white p-4 text-start sm:p-5">
         <input type="hidden" name="form-name" value="lead">
         <input type="hidden" name="source" value="hero">
         <input type="hidden" name="estimate" value="">
@@ -149,9 +158,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
         <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-amber-700"></i>חישוב לפי הנוסחה שבחוק</li>
         <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-amber-700"></i>ליווי עד ההגשה</li>
       </ul>
-    </div>
-  </div>
-</section>
+</div>
 
 <!-- Calculator -->
 <section id="calculator" class="border-y border-stone-200 bg-stone-50">
@@ -276,14 +283,10 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
   </div>
 </section>
 
-<!-- Building band -->
-<section class="relative">
-  <img src="assets/building.webp" alt="בניין מגורים לבן בבנייה עם עגורן, מאחורי גדר אתר" width="1920" height="1080" loading="lazy" decoding="async" class="h-[22rem] w-full object-cover object-[center_75%] sm:h-[30rem]">
-  <div class="absolute inset-x-0 bottom-0">
-    <div class="mx-auto max-w-6xl px-5 pb-8 sm:px-8 sm:pb-12">
-      <p class="reveal raised max-w-md rounded-2xl border border-stone-200 bg-white/95 p-5 text-lg font-medium leading-snug sm:p-6 sm:text-xl">הדירה הייתה אמורה להיות מוכנה. החוק כבר יודע כמה שווה כל חודש של המתנה.</p>
-    </div>
-  </div>
+<!-- Pull quote (was the building photo band; the building now lives in the hero) -->
+<section class="mx-auto max-w-4xl px-5 py-20 text-center sm:px-8 lg:py-28">
+  <span class="reveal mx-auto block h-px w-12 bg-amber-700" aria-hidden="true"></span>
+  <p class="reveal mt-8 text-2xl font-medium leading-snug text-balance sm:text-4xl" style="--d:60ms">הדירה הייתה אמורה להיות מוכנה. החוק כבר יודע כמה שווה כל חודש של המתנה.</p>
 </section>
 
 <!-- Testimonials slot: real published rulings for now. Swap card content for customer quotes later, same component. -->

@@ -16,6 +16,8 @@ These rules apply to this folder only.
 - Good typography hierarchy, plenty of whitespace.
 - Font: Rubik, with `Arial, sans-serif` as fallbacks. Self-hosted from `@fontsource/rubik` (woff2 in `assets/fonts/`, `@font-face` inline in `index.html`), weights 400, 500, 700 and 900, Hebrew and Latin subsets. No Google Fonts. Use only those weights: `font-normal`, `font-medium`, `font-bold`, `font-black` (no `font-semibold`, 600 is not loaded).
 - Mobile responsive.
+- Hero: full-bleed photo (couple on a terracotta sofa outside the construction site), real HTML text over the sky with a white veil (`.hero-fade`), lead form overlapping the bottom edge. `<picture>`: `assets/hero-800/1280/1920.webp` for desktop, `assets/hero-m-600/800.webp` portrait for phones. `fetchpriority="high"`, never lazy, and no reveal animation on hero text (it is the LCP).
+- Media stays light for SEO: WebP with `srcset`/`sizes` and width/height set, images under ~100 KB each, lazy-load anything below the fold. No autoplay video in the HTML; if video is ever added, inject it after load, with a smaller mobile file and nothing under `prefers-reduced-motion`.
 - Light motion: scroll reveals via IntersectionObserver, smooth transitions, subtle hover. Off under `prefers-reduced-motion`.
 - Tone: trustworthy, calm, clean, not old-fashioned.
 

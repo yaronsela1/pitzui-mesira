@@ -13,7 +13,7 @@ say() { printf '\n\033[1m%s\033[0m\n' "$1"; }
 # 0. Preflight: fail fast with the fix, never prompt
 command -v gh >/dev/null || { echo "GitHub CLI missing. Install: brew install gh, then: gh auth login"; exit 1; }
 gh auth status >/dev/null 2>&1 || { echo "GitHub CLI not logged in. Run: gh auth login --web"; exit 1; }
-$NETLIFY status >/dev/null 2>&1 || { echo "Netlify CLI not logged in. Run: npx netlify-cli login"; exit 1; }
+$NETLIFY api getCurrentUser >/dev/null 2>&1 || { echo "Netlify CLI not logged in. Run: npx netlify-cli login"; exit 1; }
 [ -f index.html ] || { echo "index.html not found next to deploy.sh"; exit 1; }
 if ls -a | grep -q '^\.env'; then echo "Refusing: a .env file is in this folder."; exit 1; fi
 

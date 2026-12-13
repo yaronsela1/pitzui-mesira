@@ -30,11 +30,8 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 details summary::-webkit-details-marker{display:none}
 details[open] .chev{transform:rotate(180deg)}
 .chev{transition:transform .2s ease}
-.float-a{animation:floatA 6s ease-in-out infinite}
-.float-b{animation:floatA 7s ease-in-out -2s infinite}
-@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 input[type=number]::-webkit-inner-spin-button{opacity:.4}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.float-a,.float-b{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -91,16 +88,16 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
 
 <!-- Hero -->
 <section class="relative overflow-hidden">
-  <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:pb-28 lg:pt-20">
+  <div class="mx-auto max-w-3xl px-5 pb-20 pt-16 text-center sm:px-8 lg:pb-28 lg:pt-24">
     <div class="reveal">
       <span class="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-sm text-stone-600">
         <i data-lucide="scale" class="h-4 w-4 text-amber-700"></i>
         פיצוי לפי סעיף 5א לחוק המכר (דירות)
       </span>
       <h1 class="mt-6 text-4xl font-bold leading-[1.1] tracking-tight text-balance sm:text-5xl lg:text-6xl">הקבלן איחר במסירה? הפיצוי כבר מגיע לכם.</h1>
-      <p class="mt-6 max-w-xl text-lg text-stone-600 text-pretty">נחשב כמה מגיע לכם, נכין את כתב התביעה ונלווה אתכם עד ההגשה בבית המשפט לתביעות קטנות. עד <span class="num">39,900 ₪</span>, בלי עורכי דין יקרים.</p>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-stone-600 text-pretty">נחשב כמה מגיע לכם, נכין את כתב התביעה ונלווה אתכם עד ההגשה בבית המשפט לתביעות קטנות. עד <span class="num">39,900 ₪</span>, בלי עורכי דין יקרים.</p>
 
-      <form id="lead" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lead-form mt-8 max-w-xl rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
+      <form id="lead" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lead-form mx-auto mt-8 max-w-xl rounded-2xl text-start border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
         <input type="hidden" name="form-name" value="lead">
         <input type="hidden" name="source" value="hero">
         <input type="hidden" name="estimate" value="">
@@ -122,64 +119,11 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
         <p class="mt-3 text-sm text-stone-500">נשתמש בפרטים רק כדי לחזור אליכם לגבי התיק.</p>
       </form>
 
-      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-600">
+      <ul class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-stone-600">
         <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-amber-700"></i>בלי להוכיח נזק</li>
         <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-amber-700"></i>חישוב לפי הנוסחה שבחוק</li>
         <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-amber-700"></i>ליווי עד ההגשה</li>
       </ul>
-    </div>
-
-    <!-- Hero mockup: concept A, the estimate -->
-    <div class="reveal relative mx-auto w-full max-w-[22rem]" aria-label="המחשה של מסך האפליקציה: הערכת פיצוי של 37,125 ₪ לאיחור של 7 חודשים" role="img">
-      <div class="absolute -inset-8 -z-10 rounded-[2rem] bg-stone-100"></div>
-      <svg viewBox="0 0 320 650" class="relative w-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Heebo, system-ui, sans-serif">
-        <rect x="4" y="4" width="312" height="642" rx="46" fill="#1c1917"/>
-        <rect x="14" y="14" width="292" height="622" rx="37" fill="#fafaf9"/>
-        <rect x="118" y="26" width="84" height="22" rx="11" fill="#1c1917"/>
-        <text x="36" text-anchor="end" y="40" font-size="12" font-weight="600" fill="#1c1917">9:41</text>
-        <!-- header -->
-        <text x="284" y="86" font-size="13" fill="#78716c" text-anchor="start">התיק שלי</text>
-        <text x="284" y="112" font-size="20" font-weight="700" fill="#1c1917" text-anchor="start">פרויקט הדר, דירה 14</text>
-        <rect x="160" y="126" width="124" height="26" rx="13" fill="#fef3c7"/>
-        <text x="272" y="143.5" font-size="12" font-weight="600" fill="#92400e" text-anchor="start">איחור של 7 חודשים</text>
-        <!-- estimate card -->
-        <rect x="30" y="168" width="260" height="168" rx="18" fill="#ffffff" stroke="#e7e5e4"/>
-        <text x="270" y="198" font-size="13" fill="#78716c" text-anchor="start">הפיצוי המשוער</text>
-        <text x="270" y="244" font-size="38" font-weight="700" fill="#1c1917" text-anchor="start">37,125 ₪</text>
-        <rect x="50" y="262" width="220" height="8" rx="4" fill="#f5f5f4"/>
-        <rect x="50" y="262" width="205" height="8" rx="4" fill="#b45309"/>
-        <text x="270" y="292" font-size="12" fill="#78716c" text-anchor="start">תקרת תביעה קטנה 39,900 ₪</text>
-        <text x="270" y="318" font-size="12" fill="#57534e" text-anchor="start">לפי סעיף 5א לחוק המכר (דירות)</text>
-        <!-- breakdown -->
-        <text x="284" y="370" font-size="13" font-weight="600" fill="#1c1917" text-anchor="start">פירוט</text>
-        <g font-size="13">
-          <line x1="30" y1="384" x2="290" y2="384" stroke="#e7e5e4"/>
-          <text x="284" y="408" fill="#57534e" text-anchor="start">חודש 1 (תקופת חסד)</text><text x="36" text-anchor="end" y="408" fill="#1c1917">0 ₪</text>
-          <line x1="30" y1="422" x2="290" y2="422" stroke="#e7e5e4"/>
-          <text x="284" y="446" fill="#57534e" text-anchor="start">חודשים 2 עד 4 · פי 1</text><text x="36" text-anchor="end" y="446" fill="#1c1917">16,500 ₪</text>
-          <line x1="30" y1="460" x2="290" y2="460" stroke="#e7e5e4"/>
-          <text x="284" y="484" fill="#57534e" text-anchor="start">חודשים 5 עד 7 · פי 1.25</text><text x="36" text-anchor="end" y="484" fill="#1c1917">20,625 ₪</text>
-          <line x1="30" y1="498" x2="290" y2="498" stroke="#e7e5e4"/>
-        </g>
-        <!-- button -->
-        <rect x="30" y="532" width="260" height="48" rx="12" fill="#1c1917"/>
-        <text x="160" y="561" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">להכנת כתב התביעה</text>
-        <rect x="120" y="616" width="80" height="4" rx="2" fill="#1c1917" opacity=".25"/>
-      </svg>
-      <!-- floating status cards -->
-      <div class="float-a absolute -start-6 top-[1%] hidden w-52 rounded-xl border border-stone-200 bg-white p-3 shadow-md sm:block lg:-start-24">
-        <div class="flex items-center gap-3">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-amber-50 text-amber-700"><i data-lucide="file-check-2" class="h-5 w-5"></i></span>
-          <div><p class="text-sm font-semibold">כתב התביעה מוכן</p><p class="text-sm text-stone-500">מוכן להגשה</p></div>
-        </div>
-      </div>
-      <div class="float-b absolute -end-6 bottom-[3%] hidden w-56 rounded-xl border border-stone-200 bg-white p-3 shadow-md sm:block lg:-end-24">
-        <div class="flex items-center gap-3">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-stone-100 text-stone-700"><i data-lucide="messages-square" class="h-5 w-5"></i></span>
-          <div><p class="text-sm font-semibold">אנחנו איתכם</p><p class="text-sm text-stone-500">ליווי עד ההגשה והדיון</p></div>
-        </div>
-      </div>
-      <p class="mt-6 text-center text-sm text-stone-500">המחשה. הסכומים לדוגמה.</p>
     </div>
   </div>
 </section>

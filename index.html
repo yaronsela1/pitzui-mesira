@@ -16,14 +16,22 @@
 <meta property="og:image" content="https://pitzui-mesira.netlify.app/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23292524'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%23b45309'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" href="assets/fonts/rubik-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/rubik-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'Heebo', 'system-ui', 'sans-serif'] } } } };
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Rubik', 'Arial', 'sans-serif'] } } } };
 </script>
 <style>
+/* Rubik, self-hosted from @fontsource/rubik 5.3.1 (OFL-1.1, see assets/fonts/OFL.txt) */
+@font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/rubik-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/rubik-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:500;src:url(assets/fonts/rubik-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:500;src:url(assets/fonts/rubik-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/rubik-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/rubik-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:900;src:url(assets/fonts/rubik-hebrew-900-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:900;src:url(assets/fonts/rubik-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--ease:cubic-bezier(.23,1,.32,1)}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -87,7 +95,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
 <!-- Nav -->
 <header class="sticky top-0 z-40 border-b border-stone-200/70 bg-white/85 backdrop-blur">
   <div class="mx-auto flex h-16 max-w-6xl items-center gap-8 px-5 sm:px-8">
-    <a href="#top" class="flex items-center gap-2 text-lg font-semibold tracking-tight">
+    <a href="#top" class="flex items-center gap-2 text-lg font-bold tracking-tight">
       <span class="grid h-8 w-8 place-items-center rounded-lg bg-stone-900 text-white"><i data-lucide="key-round" class="h-4 w-4"></i></span>
       מסירה
     </a>
@@ -111,7 +119,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
         <i data-lucide="scale" class="h-4 w-4 text-amber-700"></i>
         פיצוי לפי סעיף 5א לחוק המכר (דירות)
       </span>
-      <h1 class="mt-7 text-[2.5rem] font-bold leading-[1.08] text-balance sm:text-6xl lg:text-7xl">הקבלן איחר במסירה? הפיצוי כבר מגיע לכם.</h1>
+      <h1 class="mt-7 text-[2.5rem] font-medium leading-[1.08] text-balance sm:text-6xl lg:text-7xl">הקבלן איחר במסירה? הפיצוי כבר מגיע לכם.</h1>
       <p class="mx-auto mt-6 max-w-xl text-lg text-stone-600 text-pretty">נחשב כמה מגיע לכם, נכין את כתב התביעה ונלווה אתכם עד ההגשה בבית המשפט לתביעות קטנות. עד <span class="num">39,900 ₪</span>, בלי עורכי דין יקרים.</p>
 
       <form id="lead" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lead-form raised mx-auto mt-10 max-w-xl rounded-2xl border border-stone-200 bg-white p-4 text-start sm:p-5">
@@ -150,7 +158,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
   <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
     <div class="reveal max-w-2xl">
       <p class="text-sm font-medium text-amber-700">מחשבון פיצוי</p>
-      <h2 class="mt-3 text-3xl font-bold sm:text-4xl">כמה מגיע לכם? שלושה נתונים.</h2>
+      <h2 class="mt-3 text-3xl font-medium sm:text-4xl">כמה מגיע לכם? שלושה נתונים.</h2>
       <p class="mt-4 text-lg text-stone-600">החישוב לפי הנוסחה שבסעיף 5א לחוק המכר (דירות). הפיצוי נגזר משכר הדירה של דירה דומה בגודלה ובמיקומה.</p>
     </div>
 
@@ -194,7 +202,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
           <input type="hidden" name="source" value="calculator">
           <input type="hidden" name="estimate" value="">
           <p class="hidden"><label>לא למילוי <input name="bot-field"></label></p>
-          <p class="mb-3 font-semibold">רוצים שנבדוק את התיק? השאירו פרטים.</p>
+          <p class="mb-3 font-medium">רוצים שנבדוק את התיק? השאירו פרטים.</p>
           <div class="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
             <input name="email" type="email" required autocomplete="email" dir="ltr" placeholder="אימייל" aria-label="אימייל" class="h-11 w-full rounded-lg border border-stone-300 px-3 text-base text-right placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
             <input name="phone" type="tel" required autocomplete="tel" dir="ltr" inputmode="tel" placeholder="טלפון" aria-label="טלפון" pattern="^[0-9+\-\s]{9,15}$" class="h-11 w-full rounded-lg border border-stone-300 px-3 text-base text-right placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
@@ -211,26 +219,26 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
 <section id="how" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
   <div class="reveal max-w-2xl">
     <p class="text-sm font-medium text-amber-700">התהליך</p>
-    <h2 class="mt-3 text-3xl font-bold sm:text-4xl">איך זה עובד</h2>
+    <h2 class="mt-3 text-3xl font-medium sm:text-4xl">איך זה עובד</h2>
     <p class="mt-4 text-lg text-stone-600">שלושה שלבים. אתם לא עושים את זה לבד.</p>
   </div>
   <ol class="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
     <li class="reveal relative border-t border-stone-300 pt-6">
       <span class="absolute -top-[5px] start-0 h-[9px] w-[9px] rounded-full bg-stone-900"></span>
       <span class="num text-sm font-medium text-stone-500">שלב 1</span>
-      <h3 class="mt-2 flex items-center gap-2 text-xl font-semibold"><i data-lucide="calculator" class="h-5 w-5 text-stone-500"></i>בודקים כמה מגיע לכם</h3>
+      <h3 class="mt-2 flex items-center gap-2 text-xl font-medium"><i data-lucide="calculator" class="h-5 w-5 text-stone-500"></i>בודקים כמה מגיע לכם</h3>
       <p class="mt-3 text-stone-600">לפי מועד המסירה בחוזה, המועד שבו קיבלתם את הדירה ושכר הדירה של דירה דומה.</p>
     </li>
     <li class="reveal relative border-t border-stone-300 pt-6" style="--d:70ms">
       <span class="absolute -top-[5px] start-0 h-[9px] w-[9px] rounded-full bg-stone-900"></span>
       <span class="num text-sm font-medium text-stone-500">שלב 2</span>
-      <h3 class="mt-2 flex items-center gap-2 text-xl font-semibold"><i data-lucide="file-text" class="h-5 w-5 text-stone-500"></i>מכינים את כתב התביעה</h3>
+      <h3 class="mt-2 flex items-center gap-2 text-xl font-medium"><i data-lucide="file-text" class="h-5 w-5 text-stone-500"></i>מכינים את כתב התביעה</h3>
       <p class="mt-3 text-stone-600">כתב תביעה מסודר, עם החישוב, הסעיפים בחוק והמסמכים שצריך לצרף.</p>
     </li>
     <li class="reveal relative border-t border-amber-700 pt-6" style="--d:140ms">
       <span class="absolute -top-[5px] start-0 h-[9px] w-[9px] rounded-full bg-amber-700"></span>
       <span class="num text-sm font-medium text-amber-700">שלב 3</span>
-      <h3 class="mt-2 flex items-center gap-2 text-xl font-semibold"><i data-lucide="hand-heart" class="h-5 w-5 text-amber-700"></i>מלווים אתכם בהגשה</h3>
+      <h3 class="mt-2 flex items-center gap-2 text-xl font-medium"><i data-lucide="hand-heart" class="h-5 w-5 text-amber-700"></i>מלווים אתכם בהגשה</h3>
       <p class="mt-3 text-stone-600">עוברים איתכם על ההגשה בבית המשפט לתביעות קטנות, ומכינים אתכם לדיון.</p>
     </li>
   </ol>
@@ -241,27 +249,27 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
   <div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16 lg:py-28">
     <div class="reveal lg:sticky lg:top-28 lg:self-start">
       <p class="text-sm font-medium text-amber-700">למה בתביעות קטנות</p>
-      <h2 class="mt-3 text-3xl font-bold sm:text-4xl">הדרך הפשוטה לפיצוי שמגיע לכם</h2>
+      <h2 class="mt-3 text-3xl font-medium sm:text-4xl">הדרך הפשוטה לפיצוי שמגיע לכם</h2>
     </div>
     <div class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
       <div class="reveal border-t border-stone-200 pt-6" style="--d:0ms">
         <i data-lucide="briefcase" class="h-5 w-5 text-amber-700"></i>
-        <h3 class="mt-4 text-lg font-semibold">בלי עורכי דין יקרים</h3>
+        <h3 class="mt-4 text-lg font-medium">בלי עורכי דין יקרים</h3>
         <p class="mt-2 text-stone-600">בתביעות קטנות מגישים בדרך כלל בלי ייצוג של עורך דין, והאגרה היא 1% מסכום התביעה.</p>
       </div>
       <div class="reveal border-t border-stone-200 pt-6" style="--d:60ms">
         <i data-lucide="timer" class="h-5 w-5 text-amber-700"></i>
-        <h3 class="mt-4 text-lg font-semibold">בלי הליכים אינסופיים</h3>
+        <h3 class="mt-4 text-lg font-medium">בלי הליכים אינסופיים</h3>
         <p class="mt-2 text-stone-600">הליך קצר ופשוט, בדרך כלל דיון אחד, במקום תיק שנמשך שנים.</p>
       </div>
       <div class="reveal border-t border-stone-200 pt-6" style="--d:120ms">
         <i data-lucide="landmark" class="h-5 w-5 text-amber-700"></i>
-        <h3 class="mt-4 text-lg font-semibold">החוק כבר קבע את הסכום</h3>
+        <h3 class="mt-4 text-lg font-medium">החוק כבר קבע את הסכום</h3>
         <p class="mt-2 text-stone-600">לא צריך להוכיח נזק. הפיצוי מחושב לפי נוסחה קבועה, והקבלן לא יכול להתנות עליה בחוזה.</p>
       </div>
       <div class="reveal border-t border-stone-200 pt-6" style="--d:180ms">
         <i data-lucide="user-round" class="h-5 w-5 text-amber-700"></i>
-        <h3 class="mt-4 text-lg font-semibold">התיק שלכם, לבד</h3>
+        <h3 class="mt-4 text-lg font-medium">התיק שלכם, לבד</h3>
         <p class="mt-2 text-stone-600">לא צריך לחכות לשכנים או לאחד כמה דירות לתביעה אחת כדי שישתלם.</p>
       </div>
     </div>
@@ -282,16 +290,16 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
 <section id="rulings" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
   <div class="reveal max-w-2xl">
     <p class="text-sm font-medium text-amber-700">פסיקה</p>
-    <h2 class="mt-3 text-3xl font-bold sm:text-4xl">מה קבעו בתי המשפט</h2>
+    <h2 class="mt-3 text-3xl font-medium sm:text-4xl">מה קבעו בתי המשפט</h2>
     <p class="mt-4 text-lg text-stone-600">פסקי דין שפורסמו לאחרונה בתביעות על איחור במסירה.</p>
   </div>
   <div class="mt-12 grid gap-6 md:grid-cols-3">
     <figure class="reveal lift flex flex-col rounded-2xl border border-stone-200 bg-white p-6" style="--d:0ms">
       <i data-lucide="quote" class="h-6 w-6 text-amber-700"></i>
-      <blockquote class="mt-4 flex-1 leading-relaxed text-stone-700">שתי דירות בפרויקט התחדשות עירונית בחולון נמסרו באיחור של שבעה חודשים. היזם חויב לשלם לרוכשים <span class="num font-semibold text-stone-900">136,500 ₪</span>, והוכחת שכר הדירה התקבלה גם בלי חוות דעת של שמאי.</blockquote>
+      <blockquote class="mt-4 flex-1 leading-relaxed text-stone-700">שתי דירות בפרויקט התחדשות עירונית בחולון נמסרו באיחור של שבעה חודשים. היזם חויב לשלם לרוכשים <span class="num font-medium text-stone-900">136,500 ₪</span>, והוכחת שכר הדירה התקבלה גם בלי חוות דעת של שמאי.</blockquote>
       <figcaption class="mt-6 flex items-center gap-3 border-t border-stone-200 pt-4">
         <span class="grid h-10 w-10 place-items-center rounded-full bg-stone-100 text-stone-700"><i data-lucide="gavel" class="h-4 w-4"></i></span>
-        <span class="text-sm"><span class="block font-semibold">בית המשפט המחוזי בתל אביב</span><a href="https://www.bizportal.co.il/takdin/news/article/20051844" target="_blank" rel="noopener" class="text-stone-500 underline-offset-4 hover:underline">מקור: ביזפורטל</a></span>
+        <span class="text-sm"><span class="block font-medium">בית המשפט המחוזי בתל אביב</span><a href="https://www.bizportal.co.il/takdin/news/article/20051844" target="_blank" rel="noopener" class="text-stone-500 underline-offset-4 hover:underline">מקור: ביזפורטל</a></span>
       </figcaption>
     </figure>
     <figure class="reveal lift flex flex-col rounded-2xl border border-stone-200 bg-white p-6" style="--d:70ms">
@@ -299,7 +307,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
       <blockquote class="mt-4 flex-1 leading-relaxed text-stone-700">דירה בנחליאל נמסרה באיחור של כתשעה חודשים וחצי. הרשם קיבל שהמלחמה השפיעה על העיכוב, אבל לא פטר את החברה מתשלום, כי את מועד המסירה המעודכן היא קבעה בעצמה.</blockquote>
       <figcaption class="mt-6 flex items-center gap-3 border-t border-stone-200 pt-4">
         <span class="grid h-10 w-10 place-items-center rounded-full bg-stone-100 text-stone-700"><i data-lucide="gavel" class="h-4 w-4"></i></span>
-        <span class="text-sm"><span class="block font-semibold">החלטת רשם</span><a href="https://www.bizportal.co.il/takdin/news/article/20046460" target="_blank" rel="noopener" class="text-stone-500 underline-offset-4 hover:underline">מקור: ביזפורטל</a></span>
+        <span class="text-sm"><span class="block font-medium">החלטת רשם</span><a href="https://www.bizportal.co.il/takdin/news/article/20046460" target="_blank" rel="noopener" class="text-stone-500 underline-offset-4 hover:underline">מקור: ביזפורטל</a></span>
       </figcaption>
     </figure>
     <figure class="reveal lift flex flex-col rounded-2xl border border-stone-200 bg-white p-6" style="--d:140ms">
@@ -307,7 +315,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
       <blockquote class="mt-4 flex-1 leading-relaxed text-stone-700">חוזה המכר קבע פיצוי חודשי נמוך מזה שבחוק. בית המשפט דחה את הסעיף: אי אפשר להתנות על הפיצוי שבחוק אלא לטובת הקונה.</blockquote>
       <figcaption class="mt-6 flex items-center gap-3 border-t border-stone-200 pt-4">
         <span class="grid h-10 w-10 place-items-center rounded-full bg-stone-100 text-stone-700"><i data-lucide="gavel" class="h-4 w-4"></i></span>
-        <span class="text-sm"><span class="block font-semibold">פסק דין בתביעת רוכשים</span><a href="https://www.bizportal.co.il/takdin/news/article/20027697" target="_blank" rel="noopener" class="text-stone-500 underline-offset-4 hover:underline">מקור: ביזפורטל</a></span>
+        <span class="text-sm"><span class="block font-medium">פסק דין בתביעת רוכשים</span><a href="https://www.bizportal.co.il/takdin/news/article/20027697" target="_blank" rel="noopener" class="text-stone-500 underline-offset-4 hover:underline">מקור: ביזפורטל</a></span>
       </figcaption>
     </figure>
   </div>
@@ -318,7 +326,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
   <div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:py-28">
     <div class="reveal lg:sticky lg:top-28 lg:self-start">
       <p class="text-sm font-medium text-amber-700">שאלות נפוצות</p>
-      <h2 class="mt-3 text-3xl font-bold sm:text-4xl">מה שכדאי לדעת לפני שתובעים</h2>
+      <h2 class="mt-3 text-3xl font-medium sm:text-4xl">מה שכדאי לדעת לפני שתובעים</h2>
       <p class="mt-4 text-lg text-stone-600">התשובות הקצרות. לכל השאר, השאירו פרטים ונחזור אליכם.</p>
       <p class="mt-6 text-sm text-stone-500">המידע עודכן: <time datetime="2026-12">דצמבר 2026</time></p>
     </div>
@@ -368,7 +376,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
 <!-- Final CTA -->
 <section class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
   <div class="reveal raised rounded-2xl border border-stone-200 bg-white px-6 py-14 text-center sm:px-12 sm:py-16">
-    <h2 class="text-3xl font-bold text-balance sm:text-4xl">חיכיתם מספיק לדירה.</h2>
+    <h2 class="text-3xl font-medium text-balance sm:text-4xl">חיכיתם מספיק לדירה.</h2>
     <p class="mx-auto mt-4 max-w-md text-lg text-stone-600">בדקו כמה מגיע לכם, ונמשיך משם יחד.</p>
     <a href="#lead" class="btn mt-8 inline-flex h-12 items-center gap-2 rounded-lg bg-stone-900 px-6 font-medium text-white hover:bg-stone-800">בדקו את התיק שלי <i data-lucide="arrow-left" class="arrow h-4 w-4"></i></a>
   </div>
@@ -379,7 +387,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
 <footer class="border-t border-stone-200">
   <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-sm text-stone-500 sm:px-8 md:flex-row md:items-start md:justify-between">
     <div class="max-w-md">
-      <p class="flex items-center gap-2 text-base font-semibold text-stone-900"><span class="grid h-7 w-7 place-items-center rounded-lg bg-stone-900 text-white"><i data-lucide="key-round" class="h-3.5 w-3.5"></i></span>מסירה</p>
+      <p class="flex items-center gap-2 text-base font-bold text-stone-900"><span class="grid h-7 w-7 place-items-center rounded-lg bg-stone-900 text-white"><i data-lucide="key-round" class="h-3.5 w-3.5"></i></span>מסירה</p>
       <p class="mt-3">המידע והמחשבון באתר הם הערכה כללית לפי סעיף 5א לחוק המכר (דירות), ואינם ייעוץ משפטי. תקרת התביעות הקטנות נכונה ל-2026.</p>
     </div>
     <nav class="flex gap-6" aria-label="קישורים">

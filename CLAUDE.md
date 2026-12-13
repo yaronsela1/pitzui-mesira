@@ -14,7 +14,7 @@ These rules apply to this folder only.
 - Light, minimal, clean, modern design: shadcn aesthetic.
 - Neutral palette: whites and grays (Tailwind `stone`), one subtle warm accent (`amber-700`).
 - Good typography hierarchy, plenty of whitespace.
-- Font: Inter from Google Fonts. Hebrew has no Inter glyphs, so Heebo is the Hebrew companion (Inter first in the stack, Heebo second).
+- Font: Rubik, with `Arial, sans-serif` as fallbacks. Self-hosted from `@fontsource/rubik` (woff2 in `assets/fonts/`, `@font-face` inline in `index.html`), weights 400, 500, 700 and 900, Hebrew and Latin subsets. No Google Fonts. Use only those weights: `font-normal`, `font-medium`, `font-bold`, `font-black` (no `font-semibold`, 600 is not loaded).
 - Mobile responsive.
 - Light motion: scroll reveals via IntersectionObserver, smooth transitions, subtle hover. Off under `prefers-reduced-motion`.
 - Tone: trustworthy, calm, clean, not old-fashioned.

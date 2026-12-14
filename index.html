@@ -48,6 +48,10 @@ h1,h2{letter-spacing:-.02em}
 .js .reveal{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
 .js .reveal.in{opacity:1;transform:none}
 /* Raised surface: tinted shadow plus a 1px top edge light */
+html:not(.js) .js-only{display:none!important}
+.js .lead-form[data-step="1"] .step-2,.js .lead-form[data-step="2"] .step-1{display:none}
+.js .lead-form[data-step="2"] .step-2{animation:stepIn .28s var(--ease)}
+@keyframes stepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .raised{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(41,37,36,.05),0 12px 32px -16px rgba(41,37,36,.18)}
 .btn{transition:background-color .15s var(--ease),transform .12s var(--ease)}
 .btn:active{transform:scale(.98)}
@@ -62,8 +66,8 @@ input:focus-visible{outline:none}
 details summary::-webkit-details-marker{display:none}
 details[open] .chev{transform:rotate(45deg)}
 .chev{transition:transform .2s var(--ease)}
-input[type=number]::-webkit-inner-spin-button{opacity:.4}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.btn,.lift,.arrow,.chev{transition:none}.btn:active{transform:none}}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.btn,.lift,.arrow,.chev{transition:none}.js .lead-form[data-step="2"] .step-2{animation:none}.btn:active{transform:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -88,9 +92,9 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
     {"@type": "Question", "name": "אפשר לתבוע פיצוי על איחור במסירה בתביעות קטנות?",
      "acceptedAnswer": {"@type": "Answer", "text": "כן, עד תקרה של 39,900 ₪ (נכון ל-2026, הסכום מתעדכן בכל ינואר). האגרה היא 1% מסכום התביעה ולא פחות מ-50 ₪, ובדרך כלל מגישים בלי ייצוג של עורך דין."}},
     {"@type": "Question", "name": "מה עושים אם הפיצוי שמגיע לי גבוה מ-39,900 ₪?",
-     "acceptedAnswer": {"@type": "Answer", "text": "בתביעה קטנה אפשר לתבוע עד התקרה ולוותר על ההפרש, בתמורה להליך קצר וזול. אם ההפרש גדול, כדאי לשקול מסלול אחר, ונגיד לכם את זה בגלוי."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "בתביעה קטנה אפשר לתבוע עד התקרה ולוותר על ההפרש, בתמורה להליך קצר וזול. אם ההפרש הוא גדול, נייעץ לכם איך לדעתנו נכון לפעול."}},
     {"@type": "Question", "name": "הקבלן טוען שהאיחור לא באשמתו. זה פוטר אותו?",
-     "acceptedAnswer": {"@type": "Answer", "text": "הפטור מצומצם. בתי המשפט בדרך כלל לא מקבלים עיכובים בירוקרטיים, מחסור בעובדים או תקלות שגרתיות כסיבה לפטור. כל מקרה נבדק לגופו."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "העיכובים היחידים שפוטרים את הקבלן מאחריות הם ״כוח עליון״. מקרים אלה נדירים מאוד, וכמעט אף פעם לא יתקבלו על מלוא תקופת האיחור. על הקבלן להוכיח בדיוק איך אירוע מסוים הוביל ישירות לאיחור, ובאילו תאריכים."}},
     {"@type": "Question", "name": "כמה זמן לוקח לקבל דיון בתביעות קטנות?",
      "acceptedAnswer": {"@type": "Answer", "text": "מועד הדיון תלוי בעומס בבית המשפט, ולרוב נקבע בתוך כמה חודשים מהגשת התביעה."}}
   ]
@@ -112,7 +116,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
       <a href="#rulings" class="transition-colors hover:text-stone-900">פסיקה</a>
       <a href="#faq" class="transition-colors hover:text-stone-900">שאלות נפוצות</a>
     </nav>
-    <a href="#lead" class="btn ms-auto inline-flex h-10 items-center rounded-lg bg-stone-900 px-4 text-sm font-medium text-white hover:bg-stone-800">בדקו את התיק שלי</a>
+    <a href="#lead" class="btn ms-auto inline-flex h-10 items-center rounded-lg bg-stone-900 px-4 text-sm font-medium text-white hover:bg-stone-800">להשארת פרטים</a>
   </div>
 </header>
 
@@ -131,24 +135,38 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
   </div>
 </section>
 <div class="relative z-10 mx-auto -mt-10 max-w-3xl px-5 pb-16 text-center sm:-mt-14 sm:px-8 sm:pb-20 lg:pb-24">
-      <form id="lead" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lead-form raised mx-auto max-w-xl rounded-2xl border border-stone-200 bg-white p-4 text-start sm:p-5">
+      <form id="lead" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-step="1" class="lead-form raised mx-auto max-w-xl rounded-2xl border border-stone-200 bg-white p-4 text-start sm:p-5">
         <input type="hidden" name="form-name" value="lead">
         <input type="hidden" name="source" value="hero">
         <input type="hidden" name="estimate" value="">
         <p class="hidden"><label>לא למילוי <input name="bot-field"></label></p>
-        <div class="grid gap-3 sm:grid-cols-2">
-          <label class="block">
-            <span class="mb-1.5 block text-sm font-medium text-stone-700">אימייל</span>
-            <input name="email" type="email" required autocomplete="email" dir="ltr" placeholder="name@example.com" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base text-right placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
-          </label>
-          <label class="block">
-            <span class="mb-1.5 block text-sm font-medium text-stone-700">טלפון</span>
-            <input name="phone" type="tel" required autocomplete="tel" dir="ltr" inputmode="tel" placeholder="050-000-0000" pattern="^[0-9+\-\s]{9,15}$" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base text-right placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
-          </label>
+        <div class="step-1">
+          <div class="mb-1.5 flex items-baseline justify-between gap-3">
+            <label for="name-hero" class="text-sm font-medium text-stone-700">איך קוראים לכם?</label>
+            <span class="js-only text-sm text-stone-500">שלב 1 מתוך 2</span>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-[1fr_auto]">
+            <input id="name-hero" name="name" type="text" required minlength="2" autocomplete="name" placeholder="שם מלא" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
+            <button type="button" class="next js-only btn inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-stone-900 px-5 font-medium text-white hover:bg-stone-800 disabled:opacity-60">המשך <i data-lucide="arrow-left" class="arrow h-4 w-4"></i></button>
+          </div>
         </div>
-        <button type="submit" class="btn mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-stone-900 px-5 font-medium text-white hover:bg-stone-800 disabled:opacity-60">
-          בדקו את התיק שלי <i data-lucide="arrow-left" class="arrow h-4 w-4"></i>
-        </button>
+        <div class="step-2 mt-4">
+          <div class="js-only mb-3 flex items-baseline justify-between gap-3">
+            <p class="hello text-sm font-medium text-stone-900"></p>
+            <span class="text-sm text-stone-500">שלב 2 מתוך 2 · <button type="button" class="back underline-offset-4 hover:text-stone-900 hover:underline">חזרה</button></span>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="block">
+              <span class="mb-1.5 block text-sm font-medium text-stone-700">טלפון</span>
+              <input name="phone" type="tel" required autocomplete="tel" dir="ltr" inputmode="tel" placeholder="050-000-0000" pattern="^[0-9+\-\s]{9,15}$" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10 text-right">
+            </label>
+            <label class="block">
+              <span class="mb-1.5 block text-sm font-medium text-stone-700">אימייל</span>
+              <input name="email" type="email" required autocomplete="email" dir="ltr" placeholder="name@example.com" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10 text-right">
+            </label>
+          </div>
+          <button type="submit" class="btn inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-stone-900 px-5 font-medium text-white hover:bg-stone-800 disabled:opacity-60 mt-3 w-full">להשארת פרטים <i data-lucide="arrow-left" class="arrow h-4 w-4"></i></button>
+        </div>
         <p class="form-msg mt-3 hidden text-sm" role="status"></p>
         <p class="mt-3 text-sm text-stone-500">נשתמש בפרטים רק כדי לחזור אליכם לגבי התיק.</p>
       </form>
@@ -165,33 +183,23 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
   <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
     <div class="reveal max-w-2xl">
       <p class="text-sm font-medium text-amber-700">מחשבון פיצוי</p>
-      <h2 class="mt-3 text-3xl font-medium sm:text-4xl">כמה מגיע לכם? שלושה נתונים.</h2>
-      <p class="mt-4 text-lg text-stone-600">החישוב לפי הנוסחה שבסעיף 5א לחוק המכר (דירות). הפיצוי נגזר משכר הדירה של דירה דומה בגודלה ובמיקומה.</p>
+      <h2 class="mt-3 text-3xl font-medium sm:text-4xl">אז כמה מגיע לכם?</h2>
+      <p class="mt-4 text-lg text-stone-600">הפיצוי נגזר משווי שכר הדירה ומחושב לפי סעיף 5א בחוק המכר (דירות).</p>
     </div>
 
     <div class="mt-12 grid items-start gap-6 lg:grid-cols-[0.9fr_1.1fr]">
       <form id="calc" class="reveal rounded-2xl border border-stone-200 bg-white p-6 sm:p-8" novalidate>
-        <label class="block">
-          <span class="mb-1.5 block text-sm font-medium text-stone-700">שכר דירה חודשי של דירה דומה (₪)</span>
-          <input id="rent" type="number" inputmode="numeric" min="0" step="100" value="5500" dir="ltr" class="h-12 w-full rounded-lg border border-stone-300 px-3 text-right text-lg focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
-        </label>
+        <label for="rent" class="mb-1.5 block text-sm font-medium text-stone-700">שכר דירה חודשי של דירה דומה (₪)</label>
+        <div class="flex gap-2">
+          <button type="button" class="rent-step btn grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-stone-300 bg-white text-stone-700 hover:bg-stone-50" data-delta="100" aria-label="הוספת 100 ₪"><i data-lucide="plus" class="h-5 w-5"></i></button>
+          <input id="rent" type="number" inputmode="numeric" min="0" step="100" value="5500" dir="ltr" class="h-12 min-w-0 flex-1 rounded-lg border border-stone-300 px-3 text-center text-lg focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
+          <button type="button" class="rent-step btn grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-stone-300 bg-white text-stone-700 hover:bg-stone-50" data-delta="-100" aria-label="הפחתת 100 ₪"><i data-lucide="minus" class="h-5 w-5"></i></button>
+        </div>
         <label class="mt-5 block">
           <span class="mb-1.5 flex items-center justify-between text-sm font-medium text-stone-700">חודשי איחור <span id="monthsOut" class="num text-stone-900">7</span></span>
           <input id="months" type="range" min="0" max="24" step="1" value="7" class="w-full accent-stone-900" aria-describedby="monthsOut">
+          <span class="mt-1 flex justify-between text-sm text-stone-500" aria-hidden="true"><span class="num">0</span><span class="num">24</span></span>
         </label>
-        <fieldset class="mt-6">
-          <legend class="mb-2 text-sm font-medium text-stone-700">מתי נחתם חוזה הרכישה?</legend>
-          <div class="grid grid-cols-2 gap-2">
-            <label class="cursor-pointer">
-              <input type="radio" name="reg" value="new" class="peer sr-only" checked>
-              <span class="flex h-11 items-center justify-center rounded-lg border border-stone-300 text-sm font-medium transition peer-checked:border-stone-900 peer-checked:bg-stone-900 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-amber-600">מ-7.7.2022 ואילך</span>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="reg" value="old" class="peer sr-only">
-              <span class="flex h-11 items-center justify-center rounded-lg border border-stone-300 text-sm font-medium transition peer-checked:border-stone-900 peer-checked:bg-stone-900 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-amber-600">לפני 7.7.2022</span>
-            </label>
-          </div>
-        </fieldset>
         <p class="mt-6 flex gap-2 text-sm text-stone-500"><i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0"></i>הערכה בלבד ואינה ייעוץ משפטי. אנחנו בודקים כל תיק לגופו.</p>
       </form>
 
@@ -199,23 +207,43 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
         <p class="text-sm font-medium text-stone-500">הפיצוי המשוער</p>
         <p id="fig" class="num mt-2 text-5xl font-bold tracking-tight text-right sm:text-6xl" aria-hidden="true">0 ₪</p>
         <p id="figLive" class="sr-only" aria-live="polite"></p>
-        <div class="mt-5 h-2 overflow-hidden rounded-full bg-stone-100" dir="ltr"><div id="bar" class="h-full rounded-full bg-amber-700 transition-[width] duration-500 ease-out" style="width:0"></div></div>
-        <div class="mt-2 flex justify-between text-sm text-stone-500"><span>תקרת תביעה קטנה <span class="num">39,900 ₪</span></span><span class="num">0 ₪</span></div>
-        <p id="note" class="mt-4 min-h-[3rem] text-sm text-stone-600"></p>
-        <ul id="rows" class="mt-2 divide-y divide-stone-200 border-y border-stone-200 text-sm"></ul>
+        <ul id="rows" class="mt-6 divide-y divide-stone-200 border-y border-stone-200 text-sm"></ul>
 
-        <form name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lead-form mt-6">
+        <form name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-step="1" class="lead-form mt-6 border-t border-stone-200 pt-6">
           <input type="hidden" name="form-name" value="lead">
           <input type="hidden" name="source" value="calculator">
           <input type="hidden" name="estimate" value="">
           <p class="hidden"><label>לא למילוי <input name="bot-field"></label></p>
-          <p class="mb-3 font-medium">רוצים שנבדוק את התיק? השאירו פרטים.</p>
-          <div class="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
-            <input name="email" type="email" required autocomplete="email" dir="ltr" placeholder="אימייל" aria-label="אימייל" class="h-11 w-full rounded-lg border border-stone-300 px-3 text-base text-right placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
-            <input name="phone" type="tel" required autocomplete="tel" dir="ltr" inputmode="tel" placeholder="טלפון" aria-label="טלפון" pattern="^[0-9+\-\s]{9,15}$" class="h-11 w-full rounded-lg border border-stone-300 px-3 text-base text-right placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
-            <button type="submit" class="btn inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-stone-900 px-5 font-medium text-white hover:bg-stone-800 disabled:opacity-60">בדקו את התיק שלי</button>
+          <p class="mb-4 font-medium">רוצים שנבדוק את התיק? השאירו פרטים.</p>
+          <div class="step-1">
+            <div class="mb-1.5 flex items-baseline justify-between gap-3">
+              <label for="name-calculator" class="text-sm font-medium text-stone-700">איך קוראים לכם?</label>
+              <span class="js-only text-sm text-stone-500">שלב 1 מתוך 2</span>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-[1fr_auto]">
+              <input id="name-calculator" name="name" type="text" required minlength="2" autocomplete="name" placeholder="שם מלא" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
+              <button type="button" class="next js-only btn inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-stone-900 px-5 font-medium text-white hover:bg-stone-800 disabled:opacity-60">המשך <i data-lucide="arrow-left" class="arrow h-4 w-4"></i></button>
+            </div>
+          </div>
+          <div class="step-2 mt-4">
+            <div class="js-only mb-3 flex items-baseline justify-between gap-3">
+              <p class="hello text-sm font-medium text-stone-900"></p>
+              <span class="text-sm text-stone-500">שלב 2 מתוך 2 · <button type="button" class="back underline-offset-4 hover:text-stone-900 hover:underline">חזרה</button></span>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <label class="block">
+                <span class="mb-1.5 block text-sm font-medium text-stone-700">טלפון</span>
+                <input name="phone" type="tel" required autocomplete="tel" dir="ltr" inputmode="tel" placeholder="050-000-0000" pattern="^[0-9+\-\s]{9,15}$" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10 text-right">
+              </label>
+              <label class="block">
+                <span class="mb-1.5 block text-sm font-medium text-stone-700">אימייל</span>
+                <input name="email" type="email" required autocomplete="email" dir="ltr" placeholder="name@example.com" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10 text-right">
+              </label>
+            </div>
+            <button type="submit" class="btn inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-stone-900 px-5 font-medium text-white hover:bg-stone-800 disabled:opacity-60 mt-3 w-full">להשארת פרטים <i data-lucide="arrow-left" class="arrow h-4 w-4"></i></button>
           </div>
           <p class="form-msg mt-3 hidden text-sm" role="status"></p>
+          <p class="mt-3 text-sm text-stone-500">נשתמש בפרטים רק כדי לחזור אליכם לגבי התיק.</p>
         </form>
       </div>
     </div>
@@ -227,26 +255,25 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
   <div class="reveal max-w-2xl">
     <p class="text-sm font-medium text-amber-700">התהליך</p>
     <h2 class="mt-3 text-3xl font-medium sm:text-4xl">איך זה עובד</h2>
-    <p class="mt-4 text-lg text-stone-600">שלושה שלבים. אתם לא עושים את זה לבד.</p>
   </div>
   <ol class="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
     <li class="reveal relative border-t border-stone-300 pt-6">
       <span class="absolute -top-[5px] start-0 h-[9px] w-[9px] rounded-full bg-stone-900"></span>
       <span class="num text-sm font-medium text-stone-500">שלב 1</span>
-      <h3 class="mt-2 flex items-center gap-2 text-xl font-medium"><i data-lucide="calculator" class="h-5 w-5 text-stone-500"></i>בודקים כמה מגיע לכם</h3>
-      <p class="mt-3 text-stone-600">לפי מועד המסירה בחוזה, המועד שבו קיבלתם את הדירה ושכר הדירה של דירה דומה.</p>
+      <h3 class="mt-2 flex items-center gap-2 text-xl font-medium"><i data-lucide="file-search" class="h-5 w-5 text-stone-500"></i>אוספים את החומרים הנדרשים</h3>
+      <p class="mt-3 text-stone-600">עוברים על החוזה מול היזם ועל היסטוריית העיכובים בפרויקט לצורך גיבוש כתב תביעה.</p>
     </li>
     <li class="reveal relative border-t border-stone-300 pt-6" style="--d:70ms">
       <span class="absolute -top-[5px] start-0 h-[9px] w-[9px] rounded-full bg-stone-900"></span>
       <span class="num text-sm font-medium text-stone-500">שלב 2</span>
       <h3 class="mt-2 flex items-center gap-2 text-xl font-medium"><i data-lucide="file-text" class="h-5 w-5 text-stone-500"></i>מכינים את כתב התביעה</h3>
-      <p class="mt-3 text-stone-600">כתב תביעה מסודר, עם החישוב, הסעיפים בחוק והמסמכים שצריך לצרף.</p>
+      <p class="mt-3 text-stone-600">כתב התביעה שלנו מועבר ללקוח לאחר שאושר על ידי עורך דין.</p>
     </li>
     <li class="reveal relative border-t border-amber-700 pt-6" style="--d:140ms">
       <span class="absolute -top-[5px] start-0 h-[9px] w-[9px] rounded-full bg-amber-700"></span>
       <span class="num text-sm font-medium text-amber-700">שלב 3</span>
       <h3 class="mt-2 flex items-center gap-2 text-xl font-medium"><i data-lucide="hand-heart" class="h-5 w-5 text-amber-700"></i>מלווים אתכם בהגשה</h3>
-      <p class="mt-3 text-stone-600">עוברים איתכם על ההגשה בבית המשפט לתביעות קטנות, ומכינים אתכם לדיון.</p>
+      <p class="mt-3 text-stone-600">נציגנו ילווה אתכם עד סוף התהליך וקבלת הכסף.</p>
     </li>
   </ol>
 </section>
@@ -255,29 +282,29 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
 <section class="border-y border-stone-200 bg-stone-50">
   <div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16 lg:py-28">
     <div class="reveal lg:sticky lg:top-28 lg:self-start">
-      <p class="text-sm font-medium text-amber-700">למה בתביעות קטנות</p>
+      <p class="text-sm font-medium text-amber-700">למה אנחנו ממליצים על תביעות קטנות</p>
       <h2 class="mt-3 text-3xl font-medium sm:text-4xl">הדרך הפשוטה לפיצוי שמגיע לכם</h2>
     </div>
     <div class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
       <div class="reveal border-t border-stone-200 pt-6" style="--d:0ms">
         <i data-lucide="briefcase" class="h-5 w-5 text-amber-700"></i>
         <h3 class="mt-4 text-lg font-medium">בלי עורכי דין יקרים</h3>
-        <p class="mt-2 text-stone-600">בתביעות קטנות מגישים בדרך כלל בלי ייצוג של עורך דין, והאגרה היא 1% מסכום התביעה.</p>
+        <p class="mt-2 text-stone-600">ברוב המקרים בתביעות קטנות חל איסור להביא עורך דין, לשני הצדדים, מה שמשאיר את הרווח אצל התובע.</p>
       </div>
       <div class="reveal border-t border-stone-200 pt-6" style="--d:60ms">
         <i data-lucide="timer" class="h-5 w-5 text-amber-700"></i>
         <h3 class="mt-4 text-lg font-medium">בלי הליכים אינסופיים</h3>
-        <p class="mt-2 text-stone-600">הליך קצר ופשוט, בדרך כלל דיון אחד, במקום תיק שנמשך שנים.</p>
+        <p class="mt-2 text-stone-600">הליך קצר ופשוט במקום תיק שעלול להימשך שנים.</p>
       </div>
       <div class="reveal border-t border-stone-200 pt-6" style="--d:120ms">
         <i data-lucide="landmark" class="h-5 w-5 text-amber-700"></i>
         <h3 class="mt-4 text-lg font-medium">החוק כבר קבע את הסכום</h3>
-        <p class="mt-2 text-stone-600">לא צריך להוכיח נזק. הפיצוי מחושב לפי נוסחה קבועה, והקבלן לא יכול להתנות עליה בחוזה.</p>
+        <p class="mt-2 text-stone-600">הפיצוי מחושב לפי נוסחה קבועה, ולכן היכולת של עורך דין להצדיק את שכר הטרחה הגבוה שלו לרוב נמוכה, שכן הוא לא יכול להשפיע רבות על גובה הפיצוי.</p>
       </div>
       <div class="reveal border-t border-stone-200 pt-6" style="--d:180ms">
         <i data-lucide="user-round" class="h-5 w-5 text-amber-700"></i>
         <h3 class="mt-4 text-lg font-medium">התיק שלכם, לבד</h3>
-        <p class="mt-2 text-stone-600">לא צריך לחכות לשכנים או לאחד כמה דירות לתביעה אחת כדי שישתלם.</p>
+        <p class="mt-2 text-stone-600">עורך דין עלול לשדל אתכם לצרף עוד תובעים לתביעה כדי להגדיל את הרווח האישי שלו, דבר שמסבך את התהליך עבורכם.</p>
       </div>
     </div>
   </div>
@@ -286,7 +313,8 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
 <!-- Pull quote (was the building photo band; the building now lives in the hero) -->
 <section class="mx-auto max-w-4xl px-5 py-20 text-center sm:px-8 lg:py-28">
   <span class="reveal mx-auto block h-px w-12 bg-amber-700" aria-hidden="true"></span>
-  <p class="reveal mt-8 text-2xl font-medium leading-snug text-balance sm:text-4xl" style="--d:60ms">הדירה הייתה אמורה להיות מוכנה. החוק כבר יודע כמה שווה כל חודש של המתנה.</p>
+  <p class="reveal mt-8 text-2xl font-medium leading-snug text-balance sm:text-4xl" style="--d:60ms">כל חודש שעובר הוא חודש שבו הכסף שלכם נשחק. תנו לנו לעזור לכם לקבל את מה שמגיע לכם. החוק בצד שלכם.</p>
+  <a href="#lead" class="reveal btn mt-10 inline-flex h-12 items-center gap-2 rounded-lg bg-stone-900 px-6 font-medium text-white hover:bg-stone-800" style="--d:120ms">להשארת פרטים <i data-lucide="arrow-left" class="arrow h-4 w-4"></i></a>
 </section>
 
 <!-- Testimonials slot: real published rulings for now. Swap card content for customer quotes later, same component. -->
@@ -354,7 +382,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
       </details>
       <details class="group py-5">
         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium transition-colors hover:text-stone-600">צריך להוכיח נזק כדי לקבל פיצוי על איחור במסירה?<i data-lucide="plus" class="chev h-5 w-5 shrink-0 text-stone-500"></i></summary>
-        <p class="mt-3 text-stone-600">לא. הפיצוי משולם בלי להוכיח נזק, לפי נוסחה שקבועה בחוק. הקבלן גם לא יכול להתנות בחוזה על פיצוי נמוך יותר.</p>
+        <p class="mt-3 text-stone-600">לא. הפיצוי לפי סעיף 5א לחוק המכר (דירות) משולם בלי להוכיח נזק, לפי נוסחה שקבועה בחוק. הקבלן גם לא יכול להתנות בחוזה על פיצוי נמוך יותר.</p>
       </details>
       <details class="group py-5">
         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium transition-colors hover:text-stone-600">אפשר לתבוע פיצוי על איחור במסירה בתביעות קטנות?<i data-lucide="plus" class="chev h-5 w-5 shrink-0 text-stone-500"></i></summary>
@@ -362,11 +390,11 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
       </details>
       <details class="group py-5">
         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium transition-colors hover:text-stone-600">מה עושים אם הפיצוי שמגיע לי גבוה מ-39,900 ₪?<i data-lucide="plus" class="chev h-5 w-5 shrink-0 text-stone-500"></i></summary>
-        <p class="mt-3 text-stone-600">בתביעה קטנה אפשר לתבוע עד התקרה ולוותר על ההפרש, בתמורה להליך קצר וזול. אם ההפרש גדול, כדאי לשקול מסלול אחר, ונגיד לכם את זה בגלוי.</p>
+        <p class="mt-3 text-stone-600">בתביעה קטנה אפשר לתבוע עד התקרה ולוותר על ההפרש, בתמורה להליך קצר וזול. אם ההפרש הוא גדול, נייעץ לכם איך לדעתנו נכון לפעול.</p>
       </details>
       <details class="group py-5">
         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium transition-colors hover:text-stone-600">הקבלן טוען שהאיחור לא באשמתו. זה פוטר אותו?<i data-lucide="plus" class="chev h-5 w-5 shrink-0 text-stone-500"></i></summary>
-        <p class="mt-3 text-stone-600">הפטור מצומצם. בתי המשפט בדרך כלל לא מקבלים עיכובים בירוקרטיים, מחסור בעובדים או תקלות שגרתיות כסיבה לפטור. כל מקרה נבדק לגופו.</p>
+        <p class="mt-3 text-stone-600">העיכובים היחידים שפוטרים את הקבלן מאחריות הם ״כוח עליון״. מקרים אלה נדירים מאוד, וכמעט אף פעם לא יתקבלו על מלוא תקופת האיחור. על הקבלן להוכיח בדיוק איך אירוע מסוים הוביל ישירות לאיחור, ובאילו תאריכים.</p>
       </details>
       <details class="group py-5">
         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium transition-colors hover:text-stone-600">כמה זמן לוקח לקבל דיון בתביעות קטנות?<i data-lucide="plus" class="chev h-5 w-5 shrink-0 text-stone-500"></i></summary>
@@ -381,7 +409,7 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
   <div class="reveal raised rounded-2xl border border-stone-200 bg-white px-6 py-14 text-center sm:px-12 sm:py-16">
     <h2 class="text-3xl font-medium text-balance sm:text-4xl">חיכיתם מספיק לדירה.</h2>
     <p class="mx-auto mt-4 max-w-md text-lg text-stone-600">בדקו כמה מגיע לכם, ונמשיך משם יחד.</p>
-    <a href="#lead" class="btn mt-8 inline-flex h-12 items-center gap-2 rounded-lg bg-stone-900 px-6 font-medium text-white hover:bg-stone-800">בדקו את התיק שלי <i data-lucide="arrow-left" class="arrow h-4 w-4"></i></a>
+    <a href="#lead" class="btn mt-8 inline-flex h-12 items-center gap-2 rounded-lg bg-stone-900 px-6 font-medium text-white hover:bg-stone-800">להשארת פרטים <i data-lucide="arrow-left" class="arrow h-4 w-4"></i></a>
   </div>
 </section>
 
@@ -405,26 +433,19 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <script>
 {
-  const CAP = 39900;
   const nis = n => Math.round(n).toLocaleString('en-US') + ' ₪';
   const $ = id => document.getElementById(id);
 
-  // Section 5א. From 7.7.2022: month 1 grace, x1 to end of month 4, x1.25 months 5-10, x1.5 from 11.
-  // Before: nothing if the delay is 60 days or less; otherwise from day one, x1.5 months 1-8, x1.25 after.
-  function tiers(reg) {
-    return reg === 'new'
-      ? [[1, 1, 0, 'חודש 1 (תקופת חסד)'], [2, 4, 1, 'חודשים 2 עד 4 · פי 1'], [5, 10, 1.25, 'חודשים 5 עד 10 · פי 1.25'], [11, 999, 1.5, 'מחודש 11 · פי 1.5']]
-      : [[1, 8, 1.5, 'חודשים 1 עד 8 · פי 1.5'], [9, 999, 1.25, 'מחודש 9 · פי 1.25']];
-  }
-  function compute(rent, m, reg) {
-    if (reg === 'old' && m <= 2) return { total: 0, rows: [] };
+  // Section 5א, contracts from 7.7.2022: month 1 grace, x1 to end of month 4, x1.25 months 5-10, x1.5 from 11.
+  const TIERS = [[1, 1, 0, 'חודש 1 (תקופת חסד)'], [2, 4, 1, 'חודשים 2 עד 4 · פי 1'], [5, 10, 1.25, 'חודשים 5 עד 10 · פי 1.25'], [11, 999, 1.5, 'מחודש 11 · פי 1.5']];
+  function compute(rent, m) {
     const rows = [];
     let total = 0;
-    for (const [a, b, k, label] of tiers(reg)) {
+    for (const [a, b, k, label] of TIERS) {
       if (m < a) break;
       const n = Math.min(m, b) - a + 1, sum = n * rent * k;
       total += sum;
-      rows.push([label.replace('עד 10', 'עד ' + Math.min(m, 10)).replace('עד 8', 'עד ' + Math.min(m, 8)).replace('עד 4', 'עד ' + Math.min(m, 4)), sum]);
+      rows.push([label.replace('עד 10', 'עד ' + Math.min(m, 10)).replace('עד 4', 'עד ' + Math.min(m, 4)), sum]);
     }
     return { total, rows };
   }
@@ -448,36 +469,47 @@ input[type=number]::-webkit-inner-spin-button{opacity:.4}
   const rent = $('rent'), months = $('months');
   function calc() {
     const r = Math.max(0, +rent.value || 0), m = +months.value;
-    const reg = document.querySelector('input[name=reg]:checked').value;
-    const { total, rows } = compute(r, m, reg);
+    const { total, rows } = compute(r, m);
     $('monthsOut').textContent = m;
-    setFig(Math.min(total, CAP));
-    $('figLive').textContent = 'הפיצוי המשוער: ' + nis(Math.min(total, CAP));
-    $('bar').style.width = (Math.min(total / CAP, 1) * 100).toFixed(1) + '%';
+    setFig(total);
+    $('figLive').textContent = 'הפיצוי המשוער: ' + nis(total);
     $('rows').innerHTML = rows.map(([l, s]) => `<li class="flex justify-between gap-4 py-2.5"><span class="text-stone-600">${l}</span><span class="num font-medium">${nis(s)}</span></li>`).join('');
-    const note = $('note');
-    if (!r || !m) note.textContent = 'הזינו שכר דירה ומספר חודשי איחור.';
-    else if (total === 0) note.textContent = reg === 'new' ? 'לפי החוק, החודש הראשון של האיחור אינו מזכה בפיצוי.' : 'איחור של עד 60 יום אינו מזכה בפיצוי לפי החוק.';
-    else if (total > CAP) note.textContent = `לפי הנוסחה מגיעים ${nis(total)}. בתביעה קטנה תובעים עד התקרה ומוותרים על ההפרש. נבדוק איתכם מה משתלם יותר.`;
-    else note.textContent = 'בתוך תקרת התביעות הקטנות, כלומר אפשר לתבוע את כל הסכום בהליך מהיר.';
-    document.querySelectorAll('.lead-form input[name=estimate]').forEach(i => i.value = `${nis(total)} | ${m} חודשים | שכ"ד ${r} | ${reg === 'new' ? 'מ-7.7.2022' : 'לפני 7.7.2022'}`);
+    document.querySelectorAll('.lead-form input[name=estimate]').forEach(i => i.value = `${nis(total)} | ${m} חודשים | שכ"ד ${r}`);
   }
   $('calc').addEventListener('input', calc);
   $('calc').addEventListener('submit', e => e.preventDefault());
+  document.querySelectorAll('.rent-step').forEach(b => b.addEventListener('click', () => {
+    rent.value = Math.max(0, (+rent.value || 0) + +b.dataset.delta);
+    calc();
+  }));
   calc();
 
-  // Lead forms: Netlify Forms over fetch, with an honest result
+  // Lead forms: two steps (name, then phone + email), Netlify Forms over fetch, with an honest result.
+  // Without JS every field shows and the form posts normally.
   document.querySelectorAll('.lead-form').forEach(form => {
+    const msg = form.querySelector('.form-msg'), btn = form.querySelector('button[type=submit]');
+    const name = form.querySelector('[name=name]');
+    const show = (t, ok) => { msg.textContent = t; msg.className = 'form-msg mt-3 text-sm ' + (ok ? 'text-emerald-700' : 'text-red-700'); };
+    const hide = () => { msg.className = 'form-msg mt-3 hidden text-sm'; };
+    const toStep2 = () => {
+      if (!name.checkValidity()) { name.reportValidity(); return; }
+      form.dataset.step = '2'; hide();
+      form.querySelector('.hello').textContent = `נעים להכיר, ${name.value.trim().split(/\s+/)[0]}. לאן לחזור אליכם?`;
+      form.querySelector('[name=phone]').focus();
+    };
+    form.querySelector('.next').addEventListener('click', toStep2);
+    // The submit button is hidden in step 1, so the browser won't submit on Enter: handle it here.
+    name.addEventListener('keydown', e => { if (e.key === 'Enter' && form.dataset.step === '1') { e.preventDefault(); toStep2(); } });
+    form.querySelector('.back').addEventListener('click', () => { form.dataset.step = '1'; name.focus(); });
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      const msg = form.querySelector('.form-msg'), btn = form.querySelector('button[type=submit]');
-      const show = (t, ok) => { msg.textContent = t; msg.className = 'form-msg mt-3 text-sm ' + (ok ? 'text-emerald-700' : 'text-red-700'); };
-      if (!form.checkValidity()) { show('נא למלא אימייל ומספר טלפון תקינים.', false); form.reportValidity(); return; }
+      if (form.dataset.step === '1') return toStep2();
+      if (!form.checkValidity()) { show('נא למלא מספר טלפון ואימייל תקינים.', false); form.reportValidity(); return; }
       btn.disabled = true;
       try {
         const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
         if (!res.ok) throw new Error(res.status);
-        form.reset(); calc();
+        form.reset(); form.dataset.step = '1'; calc();
         show('תודה, קיבלנו את הפרטים. נחזור אליכם בהקדם.', true);
       } catch (err) {
         show('משהו לא עבד בשליחה. נסו שוב בעוד רגע.', false);

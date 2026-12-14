@@ -7,13 +7,13 @@
 <script>document.documentElement.classList.add('js')</script>
 <title>פיצוי על איחור במסירת דירה | עד 39,900 ₪ בתביעה קטנה</title>
 <meta name="description" content="הקבלן איחר במסירת הדירה? לפי סעיף 5א לחוק המכר (דירות) מגיע לכם פיצוי בלי להוכיח נזק. נחשב כמה מגיע לכם, נכין את התביעה לבית המשפט לתביעות קטנות ונלווה אתכם עד קבלת הכסף.">
-<link rel="canonical" href="https://pitzui-mesira.netlify.app/">
+<link rel="canonical" href="https://tviotkalot.co.il/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="פיצוי על איחור במסירת דירה, עד 39,900 ₪">
 <meta property="og:description" content="מחשבון פיצוי לפי חוק המכר, הכנת כתב תביעה וליווי עד קבלת הכסף בתביעות קטנות.">
-<meta property="og:url" content="https://pitzui-mesira.netlify.app/">
-<meta property="og:image" content="https://pitzui-mesira.netlify.app/assets/og.jpg">
+<meta property="og:url" content="https://tviotkalot.co.il/">
+<meta property="og:image" content="https://tviotkalot.co.il/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="זוג יושב בנחת על ספה מול אתר בנייה של בניין מגורים עם עגורן">
@@ -48,10 +48,6 @@ h1,h2{letter-spacing:-.02em}
 .js .reveal{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
 .js .reveal.in{opacity:1;transform:none}
 /* Raised surface: tinted shadow plus a 1px top edge light */
-html:not(.js) .js-only{display:none!important}
-.js .lead-form[data-step="1"] .step-2,.js .lead-form[data-step="2"] .step-1{display:none}
-.js .lead-form[data-step="2"] .step-2{animation:stepIn .28s var(--ease)}
-@keyframes stepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .raised{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(41,37,36,.05),0 12px 32px -16px rgba(41,37,36,.18)}
 .btn{transition:background-color .15s var(--ease),transform .12s var(--ease)}
 .btn:active{transform:scale(.98)}
@@ -67,7 +63,7 @@ details summary::-webkit-details-marker{display:none}
 details[open] .chev{transform:rotate(45deg)}
 .chev{transition:transform .2s var(--ease)}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.btn,.lift,.arrow,.chev{transition:none}.js .lead-form[data-step="2"] .step-2{animation:none}.btn:active{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.btn,.lift,.arrow,.chev{transition:none}.btn:active{transform:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -135,38 +131,24 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
   </div>
 </section>
 <div class="relative z-10 mx-auto -mt-10 max-w-3xl px-5 pb-16 text-center sm:-mt-14 sm:px-8 sm:pb-20 lg:pb-24">
-      <form id="lead" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-step="1" class="lead-form raised mx-auto max-w-xl rounded-2xl border border-stone-200 bg-white p-4 text-start sm:p-5">
+      <form id="lead" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lead-form raised mx-auto max-w-xl rounded-2xl border border-stone-200 bg-white p-4 text-start sm:p-5">
         <input type="hidden" name="form-name" value="lead">
         <input type="hidden" name="source" value="hero">
         <input type="hidden" name="estimate" value="">
         <p class="hidden"><label>לא למילוי <input name="bot-field"></label></p>
-        <div class="step-1">
-          <div class="mb-1.5 flex items-baseline justify-between gap-3">
-            <label for="name-hero" class="text-sm font-medium text-stone-700">איך קוראים לכם?</label>
-            <span class="js-only text-sm text-stone-500">שלב 1 מתוך 2</span>
-          </div>
-          <div class="grid gap-3 sm:grid-cols-[1fr_auto]">
-            <input id="name-hero" name="name" type="text" required minlength="2" autocomplete="name" placeholder="שם מלא" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
-            <button type="button" class="next js-only btn inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-stone-900 px-5 font-medium text-white hover:bg-stone-800 disabled:opacity-60">המשך <i data-lucide="arrow-left" class="arrow h-4 w-4"></i></button>
-          </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-medium text-stone-700">שם</span>
+            <input name="name" type="text" required minlength="2" autocomplete="name" placeholder="שם מלא" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-medium text-stone-700">טלפון</span>
+            <input name="phone" type="tel" required autocomplete="tel" dir="ltr" inputmode="tel" placeholder="050-000-0000" pattern="^[0-9+\-\s]{9,15}$" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10 text-right">
+          </label>
         </div>
-        <div class="step-2 mt-4">
-          <div class="js-only mb-3 flex items-baseline justify-between gap-3">
-            <p class="hello text-sm font-medium text-stone-900"></p>
-            <span class="text-sm text-stone-500">שלב 2 מתוך 2 · <button type="button" class="back underline-offset-4 hover:text-stone-900 hover:underline">חזרה</button></span>
-          </div>
-          <div class="grid gap-3 sm:grid-cols-2">
-            <label class="block">
-              <span class="mb-1.5 block text-sm font-medium text-stone-700">טלפון</span>
-              <input name="phone" type="tel" required autocomplete="tel" dir="ltr" inputmode="tel" placeholder="050-000-0000" pattern="^[0-9+\-\s]{9,15}$" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10 text-right">
-            </label>
-            <label class="block">
-              <span class="mb-1.5 block text-sm font-medium text-stone-700">אימייל</span>
-              <input name="email" type="email" required autocomplete="email" dir="ltr" placeholder="name@example.com" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10 text-right">
-            </label>
-          </div>
-          <button type="submit" class="btn inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-stone-900 px-5 font-medium text-white hover:bg-stone-800 disabled:opacity-60 mt-3 w-full">להשארת פרטים <i data-lucide="arrow-left" class="arrow h-4 w-4"></i></button>
-        </div>
+        <button type="submit" class="btn mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-stone-900 px-5 font-medium text-white hover:bg-stone-800 disabled:opacity-60">
+          להשארת פרטים <i data-lucide="arrow-left" class="arrow h-4 w-4"></i>
+        </button>
         <p class="form-msg mt-3 hidden text-sm" role="status"></p>
         <p class="mt-3 text-sm text-stone-500">נשתמש בפרטים רק כדי לחזור אליכם לגבי התיק.</p>
       </form>
@@ -209,41 +191,18 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
         <p id="figLive" class="sr-only" aria-live="polite"></p>
         <ul id="rows" class="mt-6 divide-y divide-stone-200 border-y border-stone-200 text-sm"></ul>
 
-        <form name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-step="1" class="lead-form mt-6 border-t border-stone-200 pt-6">
+        <form name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="lead-form mt-6 border-t border-stone-200 pt-6">
           <input type="hidden" name="form-name" value="lead">
           <input type="hidden" name="source" value="calculator">
           <input type="hidden" name="estimate" value="">
           <p class="hidden"><label>לא למילוי <input name="bot-field"></label></p>
-          <p class="mb-4 font-medium">רוצים שנבדוק את התיק? השאירו פרטים.</p>
-          <div class="step-1">
-            <div class="mb-1.5 flex items-baseline justify-between gap-3">
-              <label for="name-calculator" class="text-sm font-medium text-stone-700">איך קוראים לכם?</label>
-              <span class="js-only text-sm text-stone-500">שלב 1 מתוך 2</span>
-            </div>
-            <div class="grid gap-3 sm:grid-cols-[1fr_auto]">
-              <input id="name-calculator" name="name" type="text" required minlength="2" autocomplete="name" placeholder="שם מלא" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
-              <button type="button" class="next js-only btn inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-stone-900 px-5 font-medium text-white hover:bg-stone-800 disabled:opacity-60">המשך <i data-lucide="arrow-left" class="arrow h-4 w-4"></i></button>
-            </div>
-          </div>
-          <div class="step-2 mt-4">
-            <div class="js-only mb-3 flex items-baseline justify-between gap-3">
-              <p class="hello text-sm font-medium text-stone-900"></p>
-              <span class="text-sm text-stone-500">שלב 2 מתוך 2 · <button type="button" class="back underline-offset-4 hover:text-stone-900 hover:underline">חזרה</button></span>
-            </div>
-            <div class="grid gap-3 sm:grid-cols-2">
-              <label class="block">
-                <span class="mb-1.5 block text-sm font-medium text-stone-700">טלפון</span>
-                <input name="phone" type="tel" required autocomplete="tel" dir="ltr" inputmode="tel" placeholder="050-000-0000" pattern="^[0-9+\-\s]{9,15}$" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10 text-right">
-              </label>
-              <label class="block">
-                <span class="mb-1.5 block text-sm font-medium text-stone-700">אימייל</span>
-                <input name="email" type="email" required autocomplete="email" dir="ltr" placeholder="name@example.com" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10 text-right">
-              </label>
-            </div>
-            <button type="submit" class="btn inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-stone-900 px-5 font-medium text-white hover:bg-stone-800 disabled:opacity-60 mt-3 w-full">להשארת פרטים <i data-lucide="arrow-left" class="arrow h-4 w-4"></i></button>
+          <p class="mb-3 font-medium">רוצים שנבדוק את התיק? השאירו פרטים.</p>
+          <div class="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
+            <input name="name" type="text" required minlength="2" autocomplete="name" placeholder="שם מלא" aria-label="שם מלא" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10">
+            <input name="phone" type="tel" required autocomplete="tel" dir="ltr" inputmode="tel" placeholder="050-000-0000" aria-label="טלפון" pattern="^[0-9+\-\s]{9,15}$" class="h-11 w-full rounded-lg border border-stone-300 bg-white px-3 text-base placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10 text-right">
+            <button type="submit" class="btn inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-stone-900 px-5 font-medium text-white hover:bg-stone-800 disabled:opacity-60">להשארת פרטים</button>
           </div>
           <p class="form-msg mt-3 hidden text-sm" role="status"></p>
-          <p class="mt-3 text-sm text-stone-500">נשתמש בפרטים רק כדי לחזור אליכם לגבי התיק.</p>
         </form>
       </div>
     </div>
@@ -484,32 +443,18 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
   }));
   calc();
 
-  // Lead forms: two steps (name, then phone + email), Netlify Forms over fetch, with an honest result.
-  // Without JS every field shows and the form posts normally.
+  // Lead forms: Netlify Forms over fetch, with an honest result
   document.querySelectorAll('.lead-form').forEach(form => {
-    const msg = form.querySelector('.form-msg'), btn = form.querySelector('button[type=submit]');
-    const name = form.querySelector('[name=name]');
-    const show = (t, ok) => { msg.textContent = t; msg.className = 'form-msg mt-3 text-sm ' + (ok ? 'text-emerald-700' : 'text-red-700'); };
-    const hide = () => { msg.className = 'form-msg mt-3 hidden text-sm'; };
-    const toStep2 = () => {
-      if (!name.checkValidity()) { name.reportValidity(); return; }
-      form.dataset.step = '2'; hide();
-      form.querySelector('.hello').textContent = `נעים להכיר, ${name.value.trim().split(/\s+/)[0]}. לאן לחזור אליכם?`;
-      form.querySelector('[name=phone]').focus();
-    };
-    form.querySelector('.next').addEventListener('click', toStep2);
-    // The submit button is hidden in step 1, so the browser won't submit on Enter: handle it here.
-    name.addEventListener('keydown', e => { if (e.key === 'Enter' && form.dataset.step === '1') { e.preventDefault(); toStep2(); } });
-    form.querySelector('.back').addEventListener('click', () => { form.dataset.step = '1'; name.focus(); });
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (form.dataset.step === '1') return toStep2();
-      if (!form.checkValidity()) { show('נא למלא מספר טלפון ואימייל תקינים.', false); form.reportValidity(); return; }
+      const msg = form.querySelector('.form-msg'), btn = form.querySelector('button[type=submit]');
+      const show = (t, ok) => { msg.textContent = t; msg.className = 'form-msg mt-3 text-sm ' + (ok ? 'text-emerald-700' : 'text-red-700'); };
+      if (!form.checkValidity()) { show('נא למלא שם ומספר טלפון תקין.', false); form.reportValidity(); return; }
       btn.disabled = true;
       try {
         const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
         if (!res.ok) throw new Error(res.status);
-        form.reset(); form.dataset.step = '1'; calc();
+        form.reset(); calc();
         show('תודה, קיבלנו את הפרטים. נחזור אליכם בהקדם.', true);
       } catch (err) {
         show('משהו לא עבד בשליחה. נסו שוב בעוד רגע.', false);

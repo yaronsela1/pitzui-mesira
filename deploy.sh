@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 NAME="pitzui-mesira"
-CANON="https://pitzui-mesira.netlify.app/"
+CANON="https://tviotkalot.co.il/"
 NETLIFY="npx --yes netlify-cli"
 
 say() { printf '\n\033[1m%s\033[0m\n' "$1"; }

@@ -396,7 +396,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=num
   const $ = id => document.getElementById(id);
 
   // Section 5א, contracts from 7.7.2022: month 1 grace, x1 to end of month 4, x1.25 months 5-10, x1.5 from 11.
-  const TIERS = [[1, 1, 0, 'חודש 1 (תקופת חסד)'], [2, 4, 1, 'חודשים 2 עד 4 · פי 1'], [5, 10, 1.25, 'חודשים 5 עד 10 · פי 1.25'], [11, 999, 1.5, 'מחודש 11 · פי 1.5']];
+  const TIERS = [[1, 1, 0, 'חודש 1 (תקופת חסד)'], [2, 4, 1, 'חודשים 2 עד 4'], [5, 10, 1.25, 'חודשים 5 עד 10 · פי 1.25'], [11, 999, 1.5, 'מחודש 11 · פי 1.5']];
   function compute(rent, m) {
     const rows = [];
     let total = 0;
